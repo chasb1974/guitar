@@ -483,7 +483,7 @@ function setLang(l){
   document.getElementById('lang-ru').setAttribute('aria-pressed',l==='ru');
   document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
   updateSoundLabel();
-  renderPrice();
+  setCur(l==='en'?'USD':'RUB',false);
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 document.getElementById('lang-ru').onclick=()=>setLang('ru');
@@ -671,8 +671,7 @@ if(!SHOW_PRICES && priceSec){
     if(CURRENCIES.indexOf(b.dataset.cur)<0){b.remove(); return;}
     b.onclick=()=>setCur(b.dataset.cur,true);
   });
-  let savedCur=null; try{savedCur=localStorage.getItem('cur')}catch(e){}
-  setCur(CURRENCIES.indexOf(savedCur)>=0?savedCur:(CURRENCIES.indexOf(guessCur())>=0?guessCur():CURRENCIES[0]),false);
+  setCur('RUB',false);
 }
 
 let saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
